@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071523">
+<title>UpRite — Flight Control Test Rig | VectorLab</title>
+<meta name="description" content="Explore UpRite, a flight control test rig by VectorLab. Compare four controllers in MuJoCo and examine bench tests and moving-platform simulations.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2224%22%20fill%3D%22%23071523%22%2F%3E%3Cg%20transform%3D%22translate(22%2010)%20scale(1.08%20.86)%22%3E%3Cpath%20d%3D%22M49%20125%2013%2027%202%2031%2010%202%2035%2019%2023%2023%2059%20121Z%22%20fill%3D%22none%22%20stroke%3D%22%2399b2c5%22%20stroke-width%3D%223.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M52%200%2070%2027H58v98H46V27H34Z%22%20fill%3D%22%2365f1ce%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="rocket-kit-assets/uprite.css?v=vectorlab-1">
+</head>
+<body id="top">
+<a class="skip" href="#how">Skip to the test rig</a>
+<header><div class="wrap nav">
+<a class="logo" href="#top" aria-label="VectorLab home"><svg viewBox="0 0 74 129" aria-hidden="true" focusable="false"><g id="vectorlab-mark" transform="translate(1 2)"><path d="M49 125 13 30 2 34 10 5 35 22 23 26 59 121Z" fill="none" stroke="#99b2c5" stroke-width="3.8" stroke-linejoin="round"/><path d="M52 0 70 27H58v98H46V27H34Z" fill="#65f1ce"/></g></svg>VectorLab</a>
+<button class="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+<nav id="links" aria-label="Main"><a href="#how">How it works</a><a href="#results">Results</a><a href="#market">Pilot program</a><a href="#business">Pricing</a><a href="#team">Team</a></nav>
+<a class="action outline" href="#controller-replay"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 2 18 10 5 18Z" fill="currentColor"/></svg> Run replay</a>
+</div></header>
+<main>
+<section class="hero dark" id="problem">
+<div class="wrap">
+<div class="intro">
+<div class="intro-text">
+<p class="product-line"><strong>UpRite</strong> Flight Control Test Rig</p>
+<h1>Test flight control<br><em>before takeoff.</em></h1>
+<p class="lead">Did the controller react too late, or did the servo fall behind? Compare four controllers in simulation, then check the mechanism on a two-axis thrust-vectoring rig. No launch required.</p>
+<div class="actions"><a href="#controller-replay" class="action primary"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 2 18 10 5 18Z" fill="currentColor"/></svg> Compare controllers</a><a class="text-link" href="#how">Explore the rig <span>↓</span></a></div>
+</div>
+<figure class="blueprint" aria-label="Interactive CAD views">
+<svg viewBox="0 0 600 505" role="img" aria-label="Isometric CAD drawing of the two-axis prototype with labels for the pivot ring and nozzle assembly" id="drawing">
+<defs>
+<filter x="0%" y="0%" width="100%" height="100%" id="blueprint-ink" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 .64 0 0 0 0 .94 0 0 0 0 1 -1.75 0 0 1.75 0" />
+</filter></defs>
+<g class="dial" transform="translate(307 246)">
+<circle r="217" stroke-dasharray="2 6"/><circle r="201"/><circle r="143" stroke-dasharray="4 8"/>
+<path d="M-267 0H257M0-236V226" stroke-dasharray="7 6"/>
+<path stroke-width="7" stroke-dasharray="1 14.7" d="M200 0a200 200 0 1 0-400 0 200 200 0 1 0 400 0"/>
+</g>
+<g id="assembly">
+<image href="rocket-kit-assets/assembly.png" x="57" y="10" width="488" height="488" filter="url(#blueprint-ink)"/>
+<path d="M289 201 211 123H75"/><circle cx="289" cy="201" r="4"/><text x="75" y="111">Pivot ring</text>
+<path d="M190 409 252 372H432"/><circle cx="190" cy="409" r="4"/><text x="290" y="360">Nozzle assembly</text>
+</g>
+<g id="mechanism" style="display:none">
+<image href="rocket-kit-assets/vectoring.png" x="43" y="-69" width="520" height="520" filter="url(#blueprint-ink)"/>
+<path d="M299 174 225 99H77"/><circle cx="299" cy="174" r="4"/><text x="77" y="87">Joint</text>
+<path d="M266 367 347 412H489"/><circle cx="266" cy="367" r="4"/><text x="395" y="400">Nozzle</text>
+</g></svg>
+<figcaption class="viewbar" aria-label="Select CAD view"><span class="mono">CAD /</span>
+<button aria-pressed="true" data-view="assembly">Assembly</button><button aria-pressed="false" data-view="mechanism">Nozzle detail</button></figcaption>
+</figure>
+</div>
+<dl class="stats">
+<div><dt>Rig prototypes</dt><dd>2</dd></div>
+<div><dt>Controllers compared</dt><dd>4</dd></div>
+<div><dt>Bench events analyzed</dt><dd>23</dd></div>
+<div><dt>Simulation scenarios</dt><dd>38</dd></div>
+</dl>
+</div></section>
+<section id="how" class="chapter wrap">
+<p class="kicker">01 / The test rig</p>
+<h2>From code to moving parts.</h2>
+<div class="showcase" id="physical-prototype-evidence">
+<div class="steps" aria-label="Test sequence">
+<button aria-pressed="false" data-photo="sim"><small>01</small><span>Simulate a disturbance</span><i></i></button>
+<p>Use the same torque pulse on both axes in MuJoCo. Turn on actuator limits to see how much motion the control law asks for.</p>
+<button aria-pressed="true" data-photo="rig"><small>02</small><span>Watch the rig move</span><i></i></button>
+<p>The support ring holds the body in place but lets it pitch and roll. Two servos move the nozzle through adjustable links.</p>
+<button aria-pressed="false" data-photo="link"><small>03</small><span>Trace a mismatch</span><i></i></button>
+<p>Compare the logged tilt with the simulation. A slow return may point to a rate limit, a loose link or a calibration error. Change one setting and repeat.</p>
+</div>
+<div class="gallery" aria-live="polite">
+<figure id="rig"><div class="duo">
+<img src="rocket-kit-assets/physical-test-rig.jpg" alt="Red test body upright between two aluminum posts">
+<img src="rocket-kit-assets/physical-tilted-configuration.jpg" alt="Test body tilted inside the blue support ring"></div>
+<figcaption>On the bench &nbsp; / &nbsp; Upright and tilted positions</figcaption></figure>
+<figure id="sim" hidden><img src="rocket-kit-assets/simulation-and-test-scenarios.png" alt="Three stages in the MuJoCo test environment"><figcaption>In simulation &nbsp; / &nbsp; Virtual rig and platform in MuJoCo</figcaption></figure>
+<figure id="link" hidden><img src="rocket-kit-assets/physical-servo-linkage.jpg" alt="Servo arms with blue links and the white nozzle collar"><figcaption>Hardware detail &nbsp; / &nbsp; Servo arms, adjustable links and nozzle</figcaption></figure>
+</div>
+</div>
+<details id="technical"><summary>Inside the two prototypes <span>CAD &amp; hardware</span></summary>
+<div class="pair technical">
+<figure><a target="_blank" rel="noopener" href="rocket-kit-assets/first-design.png"><img loading="lazy" src="rocket-kit-assets/first-design.png" alt="Exploded CAD layout of the first prototype"></a><figcaption>First prototype: checking component placement.</figcaption></figure>
+<figure><a target="_blank" rel="noopener" href="rocket-kit-assets/cutaway.png"><img loading="lazy" src="rocket-kit-assets/cutaway.png" alt="Cutaway CAD view of the body and vectoring assembly"></a><figcaption>Cutaway: the servo mounts sit beside the nozzle.</figcaption></figure>
+</div>
+<div class="pair notes"><p><strong>Mechanics.</strong> We tightened the fit and made the second design more compact. Two 35 kg·cm servos drive the spherical nozzle joint. The assembly includes printed PETG parts.</p>
+<p><strong>Telemetry.</strong> An ESP32 reads an MPU6050 sensor. Python passes the attitude to <a href="https://mujoco.org/" target="_blank" rel="noopener">MuJoCo</a> for display, with no commands sent back. Measuring the actual nozzle angle requires a separate sensor.</p></div>
+</details>
+</section>
+
+<section class="dark lab" id="controller-replay"><div class="wrap chapter">
+<p class="kicker">02 / Interactive simulation</p>
+<h2>One pulse. Four responses.</h2>
+<p class="dek">At 1.00 s, each simulated rig receives a 0.75 N·m torque pulse on both axes for 0.12 s. Play the recording or jump to the largest tilt on the selected axis.</p>
+<div class="instrument">
+<div class="replay-controls">
+<label>Controller<select id="replay-controller"><option value="all">All four</option><option value="0">PD</option><option value="1">PID</option><option value="2">LQR</option><option value="3">Constrained LQR</option></select></label>
+<label>Axis<select id="replay-axis"><option value="pitch">Pitch</option><option value="roll">Roll</option></select></label>
+<label>Speed<select id="replay-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></label>
+<label>Scale<select id="replay-scale"><option value="1">True scale</option><option value="4">Enlarged 4×</option></select></label>
+</div>
+<div class="readout"><span id="replay-phase"></span><label for="replay-time">Time <output id="replay-clock"></output></label></div>
+<div class="scope"><canvas id="replay-mechanisms" width="1000" height="280" role="img" aria-label="Body angles and nozzle commands for the selected controllers"></canvas></div>
+<input id="replay-time" type="range" min="0" max="3" step="0.002" value="0">
+<div class="transport">
+<button class="btn" id="replay-play">Play</button><button class="btn" id="replay-reset">Reset</button>
+<button class="btn" id="replay-jump-pulse">Jump to pulse</button><button class="btn" id="replay-jump-peak">Jump to peak</button>
+</div>
+<p class="note" id="replay-values"></p>
+<details><summary>Response curves &amp; controller notes</summary>
+<div class="scope"><canvas id="replay-curves" width="1000" height="390" role="img" aria-label="Body angle and nozzle command plotted against time"></canvas></div>
+<p id="replay-explanation"></p>
+<p class="note" id="replay-scale-note"></p>
+<p class="note">The constrained design adds bounded integral correction and limits the size and rate of commands. These traces show commands, not measured nozzle angles.</p>
+<a href="rocket-kit-assets/controller-nozzle-response.svg" target="_blank" rel="noopener">Open response plot ↗</a>
+</details>
+</div>
+<div class="splitline"><span>Recorded simulation · 3 s excerpt from an 8 s run</span><a href="rocket-kit-assets/controller-response-source.csv" download>Download full CSV ↓</a></div>
+</div></section>
+
+<section id="results" class="chapter wrap">
+<p class="kicker">03 / Results</p>
+<h2>What did the tests show?</h2>
+<div class="pair test">
+<div><p class="mono tag">A &nbsp; / &nbsp; Physical bench</p>
+<h3>How fast did the rig settle?</h3>
+<p class="metric">4.66 <small>s</small></p>
+<p>Estimated mean return time for the four constrained LQR events. All four met the settling criteria.</p>
+<p class="note">We reconstructed 23 events from continuous telemetry. The pushes varied in strength, so the counts do not rank the controllers.</p>
+</div>
+<figure class="plot dots"><figcaption>Events that met the settling criteria</figcaption>
+<div><span>PD</span><span aria-hidden="true"><i></i><i></i><i class="off"></i></span><b>2/3</b></div>
+<div><span>PID</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span><b>7/9</b></div>
+<div><span>LQR</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></span><b>6/7</b></div>
+<div><span>Constrained LQR</span><span aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4/4</b></div>
+<p class="key"><i></i> Settled <i class="off"></i> Did not settle</p></figure>
+</div>
+<details><summary>Settling criteria &amp; limits of the data</summary>
+<div class="pair notes"><p>Both axes had to stay within 5° of target with angular speed no higher than 3°/s for five consecutive seconds. We used a local tilt peak to estimate release time, which may understate recovery time.</p><p>In the four constrained events, estimated return times had a standard deviation of 0.31 s. The mean cumulative change in servo commands was 505.1°, not the nozzle’s deflection.</p></div></details>
+<div class="pair test second">
+<div><p class="mono tag">B &nbsp; / &nbsp; Moving-platform simulation</p>
+<h3>Can prediction offset a delay?</h3>
+<p class="metric">42.9<small>%</small></p>
+<p>Less horizontal error at touchdown in one matched comparison with a 0.15 s observation delay.</p>
+<p class="note">The simulated rocket met our recovery criteria in 38 of 38 predefined scenarios. Some combined stress tests failed. We have not tested free flight.</p></div>
+<figure class="plot bars"><figcaption>Horizontal error at simulated touchdown</figcaption>
+<div>Prediction off <b>0.10323 m</b></div><div class="bar"></div>
+<div>Prediction on <b>0.05893 m</b></div><div class="bar accent"></div>
+<p>Same controller, same platform motion.</p></figure></div>
+<details><summary>Watch the recovery simulation <span>MuJoCo</span></summary>
+<div class="pair movie"><video controls playsinline preload="none" poster="rocket-kit-assets/circular-platform-simulation.png" aria-label="Recorded MuJoCo recovery demonstration"><source src="rocket-kit-assets/mujoco-recovery-demo.mp4" type="video/mp4"></video>
+<div id="simulation-settings"><h4>What the demonstration shows</h4>
+<p>The side rig is virtual. The Python program moves the platform and applies thrust in the simulation.</p>
+<p class="note">Current defaults: 10 m target altitude, constrained LQR, 0.12 s delay and prediction, 0.16 motion scale, XY drift with small heave, roll and pitch, no observation noise. The 42.9% result used the separate settings below.</p></div></div></details>
+<details><summary>Replay the final four seconds <span>Trajectory data</span></summary>
+<p>The platform keeps moving between measurement and touchdown. Compare the two recorded runs on fixed axes, or switch to a view centered on the true platform.</p>
+<div class="instrument dark" id="same-time-positions">
+<label for="position-time">Recorded time <output id="position-clock"></output></label><input id="position-time" type="range" min="0" step="1">
+<div class="scope"><canvas id="position-canvas" width="1000" height="470" role="img" aria-label="Recorded positions of the platform, observations, predictions and two simulated rocket runs"></canvas></div></div>
+<div class="pair movie" id="trajectory-evidence">
+<a target="_blank" rel="noopener" href="rocket-kit-assets/Figure11_XY_Trajectories_Zoomed_20261006.png"><img loading="lazy" src="rocket-kit-assets/Figure11_XY_Trajectories_Zoomed_20261006.png" alt="Open the archived XY trajectories at full resolution"></a>
+<div><h4>Matched conditions</h4><p>Constrained LQR, 0.30 m/s circular motion, X +12° and Y −12° disturbance, 0.15 s delay. Only the prediction horizon changed: 0 to 0.15 s.</p>
+<p class="note">Touchdown was logged by height, not verified deck contact. True and predicted markers nearly overlap.</p>
+<a href="rocket-kit-assets/prediction_off_delay015.csv" download>Off CSV ↓</a> &nbsp; <a href="rocket-kit-assets/prediction_on_delay015.csv" download>On CSV ↓</a></div></div></details>
+</section>
+<div class="tint">
+<section id="market" class="chapter wrap">
+<p class="kicker">04 / Proposed pilot</p>
+<div class="pair pilot">
+<div><h2>Can a team trace a delay in two days?</h2>
+<p>Our first pilot would pair us with a small inspection or delivery drone maker whose servos lag after a control update. UpRite is for mechanically vectored thrust, not drones steered by rotor speed alone.</p>
+<p class="note">Our target is a report within two days of a controller revision. We have yet to measure that turnaround with a customer.</p></div>
+<figure><img loading="lazy" src="rocket-kit-assets/physical-servo-linkage.jpg" alt="Close-up of the red prototype with blue and white servo linkage"></figure>
+</div>
+<ol class="workflow">
+<li><h4>Reproduce the fault</h4>Engineers run the same test case before and after a code change.</li>
+<li><h4>Check repeatability</h4>Test leads compare calibration, repeat runs and timestamped CSV logs.</li>
+<li><h4>Decide whether to adopt</h4>R&amp;D directors compare integration costs and reporting time with their current setup.</li>
+</ol>
+<details id="status"><summary>Next engineering tests</summary>
+<div class="pair notes"><p><strong>Match the releases.</strong> Repeat the same disturbances across controllers. Proposed pilot limits: ±12° per axis, an 8° soft limit on combined deflection and 110°/s per channel.</p>
+<p><strong>Check reversals.</strong> Measure nozzle motion directly to see if lag causes overshoot. Coordinate the two axes to keep the nozzle on its intended path without slowing recovery.</p></div></details>
+<details><summary>Market fit &amp; alternatives</summary>
+<div class="pair notes"><p>China had <a href="https://hca.miit.gov.cn/gzcy/zbft/art/2024/art_848b864ad2a04f239c9b7bf7445c3607.html" target="_blank" rel="noopener">over 2,300 civilian drone developers ↗</a> by the end of 2023. The compatible share is unknown. Ten single-station orders would mean $24,990–$39,990 in hardware sales, not a demand forecast.</p>
+<p>PX4, ArduPilot and general hardware-in-the-loop systems still need a suitable fixture for nozzle tests. Teams with their own rigs may only need analysis software. We plan to demonstrate the setup first, then work with distributors and integrators if other teams can reproduce it.</p></div></details>
+</section></div>
+<section class="chapter wrap" id="business">
+<p class="kicker">05 / Proposed pricing · USD</p>
+<h2>What would a station cost?</h2>
+<div class="prices">
+<div><h4>Dev Kit</h4><strong>$2,499 <small></small></strong><p>Basic rig and controller</p></div>
+<div><h4>Pro Rig</h4><strong>$3,999 <small></small></strong><p>Adds the nozzle and servo assembly</p></div>
+<div><h4>Software</h4><strong>$600 <small>/ year</small></strong><p>Telemetry SDK, time and frequency analysis</p></div>
+<div><h4>Integration</h4><strong>$5,000 <small>/ day</small></strong><p>Customization, commissioning and consulting</p></div>
+</div>
+<details><summary>Unit costs &amp; three-year forecast</summary>
+<p>At an estimated $1,160 in parts, a Dev Kit leaves $1,339 (53.6%) before assembly, calibration, delivery and warranty costs.</p>
+<div class="table"><table aria-label="Projected revenue, total costs and operating result in US dollars"><thead><tr><th>Forecast</th><th>Revenue</th><th>Total costs</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Year 1</th><td>$62,250</td><td>$128,484</td><td>−$66,234</td></tr>
+<tr><th>Year 2</th><td>$185,000</td><td>$185,440</td><td>−$440</td></tr>
+<tr><th>Year 3</th><td>$380,000</td><td>$285,000</td><td>+$95,000</td></tr></tbody></table></div>
+<p class="note">The first two years optimistically assume a 53.6% parts margin across sales and $8,300 a month in operating expenses. Year 3 assumes $125,400 in direct costs and $159,600 in operating expenses. The projected $95,000 is EBITDA, not net income.</p></details>
+<details id="funding"><summary>Seed funding plan <span>$100,000 sought</span></summary>
+<p>We plan to seek $100,000 from angel investors. The inventory budget could cover parts for up to 34 Dev Kits.</p>
+<div class="allocation" aria-hidden="true"><i></i><i></i><i></i></div>
+<ul class="legend"><li>Inventory <b>$40,000</b></li><li>Sales &amp; demos <b>$35,000</b></li><li>Engineering <b>$25,000</b></li></ul>
+<p class="note">Only if orders support expansion: $500,000 for international sales in Year 2 and a $2 million pre-Series A round for tooling and automation in Year 3.</p></details>
+</section>
+<section id="team" class="dark"><div class="wrap chapter pair">
+<div><p class="kicker">06 / The team behind UpRite</p><h2 class="team-name"><svg viewBox="0 0 74 129" aria-hidden="true" focusable="false"><use href="#vectorlab-mark"/></svg>VectorLab</h2>
+<dl class="members"><div><dt>Jiayi Pan</dt><dd>Publicity &amp; administration</dd></div><div><dt>Yunyi Song</dt><dd>Team lead, pricing &amp; fundraising</dd></div><div><dt>Yiyang Xiao</dt><dd>Technical lead, design &amp; testing</dd></div></dl>
+</div>
+<video controls playsinline preload="none" poster="rocket-kit-assets/team.jpg" aria-label="UpRite team introduction video"><source src="rocket-kit-assets/UpRite.mp4" type="video/mp4"></video>
+</div></section>
+</main>
+<footer class="dark"><div class="wrap"><a class="logo" href="#top" aria-label="VectorLab home"><svg viewBox="0 0 74 129" aria-hidden="true" focusable="false"><use href="#vectorlab-mark"/></svg>VectorLab</a><span>UpRite · Flight Control Test Rig</span><a href="#top">Back to top ↑</a></div></footer>
+<script src="rocket-kit-assets/controller-replay-data.js"></script>
+<script src="rocket-kit-assets/controller-replay.js?v=20261222-1"></script>
+<script src="rocket-kit-assets/same-time-positions-data.js"></script>
+<script src="rocket-kit-assets/same-time-positions.js?v=20261222-1"></script>
+<script src="rocket-kit-assets/uprite.js?v=20261222-1"></script>
+</body></html>
